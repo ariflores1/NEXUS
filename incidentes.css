@@ -1,0 +1,506 @@
+/* =========================================================
+ARCHIVOS DE ESTILOS: incidentes.css
+=========================================================
+*/
+
+/* --- Variables de Diseño --- */
+:root {
+    /* Colores primarios */
+    --brand-1: #3b82f6; /* Azul Primario */
+    --brand-2: #f59e0b; /* Naranja/Amarillo (para warnings) */
+    --panel: #1f2937; /* Gris Oscuro (Texto principal, fondo de sidebar) */
+
+    /* Colores de estado y fondo */
+    --white: #ffffff;
+    --muted: #6b7280; /* Texto secundario/apagado */
+    --panel-bg: #f3f4f6; /* Fondo del contenido principal */
+    --border-color: #e5e7eb; /* Bordes claros */
+    --primary-text: #1f2937;
+}
+
+/* --- Estilos Globales (Necesarios para la base) --- */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--panel-bg);
+}
+
+/* El contenedor principal de la página */
+.page {
+    padding: 30px;
+}
+
+/* --- Estilos de Botones Genéricos --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.primary-btn { 
+    background-color: var(--brand-1); 
+    color: white; 
+}
+.primary-btn:hover { 
+    background-color: #2563eb; 
+    transform: translateY(-1px);
+}
+.secondary-btn { 
+    background-color: #e5e7eb; 
+    color: var(--primary-text); 
+}
+.secondary-btn:hover { 
+    background-color: #d1d5db; 
+}
+
+
+/* =========================================================
+SECCIÓN INCIDENTES
+=========================================================
+*/
+
+/* Header de la página */
+.incidentes-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+.incidentes-header h1 {
+    font-size: 2.2em;
+    margin: 0;
+    color: var(--primary-text);
+}
+.subtitle-inc { 
+    color: var(--muted); 
+    margin-top: 5px; 
+    font-size: 1em; 
+}
+.report-btn {
+    padding: 12px 25px; 
+    font-size: 1em; 
+    background-color: var(--brand-1);
+    color: white; 
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.report-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+.report-btn i {
+    font-size: 0.8em;
+}
+
+
+/* Summary Cards */
+.cards-summary {
+    display: flex; 
+    justify-content: space-around;
+    background: var(--white);
+    padding: 20px 0;
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,.05);
+    margin-bottom: 30px; 
+    border: 1px solid var(--border-color);
+}
+.summary-item {
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start;
+    padding: 0 30px; 
+    border-right: 1px solid var(--border-color); 
+    position: relative;
+    flex-basis: 25%;
+}
+.summary-item:last-child { 
+    border-right: none; 
+}
+.summary-value { 
+    color: var(--muted); 
+    font-size: 0.9em; 
+    margin-bottom: 5px; 
+    font-weight: 500;
+}
+.summary-number { 
+    font-size: 2em; 
+    font-weight: 700; 
+    display: block; 
+}
+.icon-placeholder { 
+    position: absolute; 
+    right: 15px; 
+    top: 10px; 
+    font-size: 2.5em; 
+    opacity: 0.08; 
+}
+
+
+/* Pestañas (Tabs) */
+.tabs-container { 
+    border-bottom: 2px solid var(--border-color); 
+    margin-bottom: 25px; 
+    display: flex; 
+    gap: 5px;
+}
+.tab-button {
+    background: none; 
+    border: none; 
+    padding: 10px 15px; 
+    cursor: pointer;
+    font-size: 1em; 
+    color: var(--muted); 
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+}
+.tab-button:hover {
+    color: var(--primary-text);
+}
+.tab-button.active { 
+    color: var(--panel); 
+    font-weight: 600; 
+    border-bottom: 3px solid var(--brand-1); 
+}
+
+
+/* Lista de Incidentes */
+.incident-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+}
+.incident-item {
+    display: flex; 
+    background: var(--white); 
+    padding: 20px; 
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05); 
+    border-left: 5px solid;
+    align-items: center; 
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+.incident-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+.incident-item.hidden {
+    display: none;
+}
+.incident-icon { 
+    font-size: 1.5em; 
+    color: var(--brand-1); 
+    flex-shrink: 0;
+    width: 30px;
+    text-align: center;
+}
+.incident-details { 
+    flex-grow: 1; 
+}
+.incident-title { 
+    font-size: 1.2em; 
+    font-weight: 700; 
+    margin: 0 0 5px 0; 
+    display: flex; 
+    align-items: center; 
+    color: var(--primary-text);
+}
+.incident-desc { 
+    color: #4b5563; 
+    margin: 0 0 10px 0; 
+    font-size: 0.95em; 
+}
+.tag { 
+    font-size: 0.75em; 
+    padding: 4px 10px; 
+    border-radius: 6px; 
+    font-weight: 600; 
+    margin-left: 15px;
+    white-space: nowrap;
+}
+.incident-meta { 
+    display: flex; 
+    gap: 20px; 
+    font-size: 0.85em; 
+    color: var(--muted); 
+    margin-bottom: 10px; 
+}
+.incident-meta i {
+    margin-right: 5px;
+}
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.update-label { 
+    font-weight: 600; 
+    color: var(--primary-text); 
+    margin-right: 5px; 
+    display: inline-block; 
+}
+.incident-update { 
+    font-size: 0.9em; 
+    color: #4b5563; 
+    border-left: 3px solid var(--border-color); 
+    padding-left: 10px; 
+    margin-top: 8px; 
+}
+
+/* Status y Botón de Detalles */
+.incident-status { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end; 
+    gap: 10px; 
+    flex-shrink: 0;
+}
+.status-tag { 
+    font-size: 0.8em; 
+    padding: 5px 12px; 
+    border-radius: 6px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+}
+.assign-item { 
+    font-size: 0.85em; 
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.view-details-btn {
+    background: none; 
+    border: 1px solid #d1d5db; 
+    color: var(--brand-1); 
+    padding: 8px 15px;
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 0.9em; 
+    font-weight: 500; 
+    transition: background 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.view-details-btn:hover { 
+    background: #f3f4f6;
+    border-color: var(--brand-1);
+}
+
+/* --- Colores de Estado (Tags) --- */
+.high-tag { background: #fee2e2; color: #b91c1c; }
+.medium-tag { background: #fef9c3; color: #854d0e; }
+.low-tag { background: #dbeafe; color: #1e40af; }
+
+.open-tag { background: #d1fae5; color: #065f46; }
+.in-progress-tag { background: #bfdbfe; color: #1e40af; }
+.pending-tag { background: #fef3c7; color: #b45309; }
+.closed-tag { background: #e5e7eb; color: #6b7280; }
+.success-tag { background: #d1fae5; color: #065f46; }
+
+.success-text { color: #10b981; }
+.blue-text { color: var(--brand-1); }
+.warning-text { color: var(--brand-2); }
+
+
+/* =========================================================
+SECCIÓN MODAL
+=========================================================
+*/
+
+.modal {
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: var(--white); 
+    padding: 30px; 
+    border-radius: 16px;
+    width: 95%; 
+    max-width: 550px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.modal-header { 
+    border-bottom: 1px solid var(--border-color); 
+    padding-bottom: 15px; 
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.form-reporte { 
+    font-size: 0.8em; 
+    color: #9ca3af; 
+    font-weight: 600; 
+    display: block;
+    margin-bottom: 5px;
+}
+.modal-title { 
+    font-size: 1.6em; 
+    font-weight: 700; 
+    margin: 0 0 10px 0; 
+    color: var(--primary-text); 
+}
+.modal-subtitle { 
+    font-size: 0.9em; 
+    color: var(--muted); 
+    margin-bottom: 25px; 
+}
+
+.close-btn { 
+    color: var(--muted); 
+    font-size: 1.6em; 
+    border: none; 
+    background: none; 
+    cursor: pointer; 
+    transition: color 0.2s; 
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+.close-btn:hover { 
+    color: var(--primary-text); 
+}
+
+/* Formulario */
+.form-row { 
+    display: flex; 
+    gap: 20px; 
+}
+.form-group { 
+    flex: 1; 
+    margin-bottom: 20px; 
+}
+.form-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    color: #374151; 
+    font-size: 0.95em; 
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #d1d5db; 
+    border-radius: 8px; 
+    box-sizing: border-box;
+    font-size: 1em;
+    color: var(--primary-text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: var(--brand-1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .page {
+        padding: 20px;
+    }
+    .incidentes-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .cards-summary {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .summary-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 10px 0;
+        width: 100%;
+        flex-basis: auto;
+    }
+    .summary-item:last-child {
+        border-bottom: none;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .incident-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .incident-icon {
+        width: auto;
+        text-align: left;
+    }
+    .incident-status {
+        align-items: flex-start;
+        margin-top: 10px;
+        border-top: 1px dashed var(--border-color);
+        padding-top: 10px;
+    }
+    .incident-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .tag {
+        margin-left: 0;
+    }
+    .incident-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px;
+    }
+}

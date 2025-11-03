@@ -1,0 +1,46 @@
+
+.reservas-titulo-seccion {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+#calendar {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilos para el encabezado de FullCalendar */
+.fc .fc-toolbar-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #3256a8;
+}
+.fc-toolbar-chunk button {
+    background-color: #f0f0f0 !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 5px !important;
+    padding: 8px 12px !important;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+.fc-toolbar-chunk button:hover {
+    background-color: #e0e0e0 !important;
+}
+
+/* Estilo para el botón personalizado de Regreso */
+.fc-volverButton-button {
+    background-color: #667eea !important;
+    color: #fff !important;
+    border-color: #667eea !important;
+}
+.fc-volverButton-button:hover {
+    background-color: #5a66d4 !important;
+    border-color: #5a66d4 !important;
+}
+

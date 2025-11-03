@@ -1,0 +1,572 @@
+CREATE TABLE bdnexus.acceso_vehicular (
+    fecha_salida timestamp without time zone,
+    fecha_ingreso timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    id_acceso integer NOT NULL DEFAULT nextval('bdnexus.acceso_vehicular_id_acceso_seq'::regclass),
+    vehiculo_id integer,
+    PRIMARY KEY (id_acceso)
+);
+CREATE TABLE bdnexus.alerta_seguridad (
+    fecha_alerta timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    descripcion text NOT NULL,
+    nivel_alerta character varying(20),
+    id_alerta integer NOT NULL DEFAULT nextval('bdnexus.alerta_seguridad_id_alerta_seq'::regclass),
+    personal_id integer,
+    PRIMARY KEY (id_alerta)
+);
+CREATE TABLE bdnexus.anuncio (
+    fecha_publicacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    tipo character varying(50) DEFAULT 'general'::character varying,
+    prioridad character varying(20) DEFAULT 'normal'::character varying,
+    id_anuncio integer NOT NULL DEFAULT nextval('bdnexus.anuncio_id_anuncio_seq'::regclass),
+    contenido text NOT NULL,
+    estado character varying(20) DEFAULT 'activo'::character varying,
+    fecha_expiracion date,
+    titulo character varying(200) NOT NULL,
+    usuario_id integer,
+    PRIMARY KEY (id_anuncio)
+);
+CREATE TABLE bdnexus.area (
+    id_area integer NOT NULL DEFAULT nextval('bdnexus.area_id_area_seq'::regclass),
+    servicio_id integer,
+    nombre character varying(100) NOT NULL,
+    capacidad integer,
+    descripcion text,
+    PRIMARY KEY (id_area)
+);
+CREATE TABLE bdnexus.auditoria (
+    datos_nuevos jsonb,
+    id_auditoria integer NOT NULL DEFAULT nextval('bdnexus.auditoria_id_auditoria_seq'::regclass),
+    operacion character varying(20),
+    tabla_afectada character varying(100),
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    datos_anteriores jsonb,
+    usuario_id integer,
+    PRIMARY KEY (id_auditoria)
+);
+CREATE TABLE bdnexus.avisos (
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    tipo_aviso character varying(50) DEFAULT 'incidencia'::character varying,
+    id_aviso integer NOT NULL DEFAULT nextval('bdnexus.avisos_id_aviso_seq'::regclass),
+    descripcion text NOT NULL,
+    estado character varying(50) DEFAULT 'activo'::character varying,
+    titulo character varying(255) NOT NULL,
+    prioridad character varying(20),
+    ubicacion character varying(255),
+    id_incidente integer,
+    PRIMARY KEY (id_aviso)
+);
+CREATE TABLE bdnexus.bloqueo_area (
+    fecha_fin date NOT NULL,
+    fecha_inicio date NOT NULL,
+    motivo text NOT NULL,
+    id_bloqueo integer NOT NULL DEFAULT nextval('bdnexus.bloqueo_area_id_bloqueo_seq'::regclass),
+    area_id integer,
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_bloqueo)
+);
+CREATE TABLE bdnexus.boleta_pago (
+    pago_nomina_id integer,
+    codigo_boleta character varying(50) NOT NULL,
+    fecha_emision date DEFAULT CURRENT_DATE,
+    id_boleta integer NOT NULL DEFAULT nextval('bdnexus.boleta_pago_id_boleta_seq'::regclass),
+    PRIMARY KEY (id_boleta)
+);
+CREATE TABLE bdnexus.buzon_digital (
+    respuesta_admin text,
+    descripcion text NOT NULL,
+    asunto character varying(200) NOT NULL,
+    estado character varying(20) DEFAULT 'pendiente'::character varying,
+    residente_id integer,
+    archivos_adjuntos jsonb,
+    tipo character varying(50) NOT NULL,
+    id_queja integer NOT NULL DEFAULT nextval('bdnexus.buzon_digital_id_queja_seq'::regclass),
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    fecha_respuesta timestamp without time zone,
+    admin_id integer,
+    usuario_id integer,
+    PRIMARY KEY (id_queja)
+);
+CREATE TABLE bdnexus.clasificacion_incidencia (
+    incidencia_id integer,
+    id_clasificacion integer NOT NULL DEFAULT nextval('bdnexus.clasificacion_incidencia_id_clasificacion_seq'::regclass),
+    personal_id integer,
+    fecha_clasificacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    tipo_id integer,
+    PRIMARY KEY (id_clasificacion)
+);
+CREATE TABLE bdnexus.comunicacion_anuncio (
+    autor_id integer,
+    id_anuncio integer NOT NULL DEFAULT nextval('bdnexus.comunicacion_anuncio_id_anuncio_seq'::regclass),
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    titulo character varying(255),
+    contenido text,
+    PRIMARY KEY (id_anuncio)
+);
+CREATE TABLE bdnexus.comunicacion_buzon (
+    usuario_id integer,
+    respuesta text,
+    estado character varying(50) DEFAULT 'Pendiente'::character varying,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    mensaje text,
+    id_buzon integer NOT NULL DEFAULT nextval('bdnexus.comunicacion_buzon_id_buzon_seq'::regclass),
+    tipo character varying(50),
+    titulo character varying(255),
+    PRIMARY KEY (id_buzon)
+);
+CREATE TABLE bdnexus.comunicacion_chat (
+    mensaje text,
+    id_mensaje integer NOT NULL DEFAULT nextval('bdnexus.comunicacion_chat_id_mensaje_seq'::regclass),
+    usuario_id integer,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    nombre_usuario character varying(200),
+    PRIMARY KEY (id_mensaje)
+);
+CREATE TABLE bdnexus.comunicacion_votacion (
+    titulo character varying(255),
+    descripcion text,
+    activa boolean DEFAULT true,
+    opciones jsonb,
+    id_votacion integer NOT NULL DEFAULT nextval('bdnexus.comunicacion_votacion_id_votacion_seq'::regclass),
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_votacion)
+);
+CREATE TABLE bdnexus.comunicacion_voto (
+    usuario_id integer,
+    opcion character varying(255),
+    id_voto integer NOT NULL DEFAULT nextval('bdnexus.comunicacion_voto_id_voto_seq'::regclass),
+    votacion_id integer,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_voto)
+);
+CREATE TABLE bdnexus.config_notificacion (
+    canal character varying(50) DEFAULT 'ambos'::character varying,
+    activo boolean DEFAULT true,
+    titulo character varying(200) NOT NULL,
+    usuario_creador integer,
+    mensaje text NOT NULL,
+    id_config integer NOT NULL DEFAULT nextval('bdnexus.config_notificacion_id_config_seq'::regclass),
+    tipo_evento character varying(100) NOT NULL,
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_config)
+);
+CREATE TABLE bdnexus.configuracion_sistema (
+    clave character varying(100) NOT NULL,
+    descripcion text,
+    id_config integer NOT NULL DEFAULT nextval('bdnexus.configuracion_sistema_id_config_seq'::regclass),
+    valor text,
+    PRIMARY KEY (id_config)
+);
+CREATE TABLE bdnexus.consumo (
+    estado character varying(50) DEFAULT 'pendiente'::character varying,
+    id_consumo integer NOT NULL DEFAULT nextval('bdnexus.consumo_id_consumo_seq'::regclass),
+    descripcion text,
+    monto_total numeric,
+    tipo_consumo character varying(100),
+    codigo_qr character varying(255),
+    precio_unitario numeric DEFAULT 0,
+    cantidad numeric DEFAULT 1,
+    fecha_consumo timestamp with time zone DEFAULT now(),
+    residente_id integer,
+    created_at timestamp with time zone DEFAULT now(),
+    PRIMARY KEY (id_consumo)
+);
+CREATE SEQUENCE bdnexus.consumos_generales_id_seq;
+CREATE TABLE bdnexus.consumos_generales (
+    concepto character varying(255) NOT NULL,
+    fecha_creacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    mes_vigencia date DEFAULT CURRENT_DATE,
+    id integer NOT NULL DEFAULT nextval('bdnexus.consumos_generales_id_seq'::regclass),
+    monto_base numeric DEFAULT 0,
+    descripcion_extra text,
+    monto_extra numeric DEFAULT 0,
+    PRIMARY KEY (id)
+);
+
+
+
+-- Crear esquema si no existe
+CREATE SCHEMA IF NOT EXISTS bdnexus;
+
+-- Crear todas las secuencias usadas en las tablas
+CREATE SEQUENCE IF NOT EXISTS bdnexus.acceso_vehicular_id_acceso_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.alerta_seguridad_id_alerta_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.anuncio_id_anuncio_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.area_id_area_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.auditoria_id_auditoria_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.avisos_id_aviso_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.bloqueo_area_id_bloqueo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.boleta_pago_id_boleta_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.buzon_digital_id_queja_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.clasificacion_incidencia_id_clasificacion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.comunicacion_anuncio_id_anuncio_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.comunicacion_buzon_id_buzon_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.comunicacion_chat_id_mensaje_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.comunicacion_votacion_id_votacion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.comunicacion_voto_id_voto_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.config_notificacion_id_config_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.configuracion_sistema_id_config_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.consumo_id_consumo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.consumos_generales_id_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.departamento_id_departamento_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.factura_id_factura_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.fecha_bloqueada_id_bloqueo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.incidencia_id_incidencia_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.incidente_id_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.log_actividad_id_log_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.mensaje_archivo_id_archivo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.mensaje_chat_id_mensaje_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.notificacion_id_notificacion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.notificacion_push_id_notificacion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.opcion_votacion_id_opcion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.pago_id_pago_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.pagos_nomina_id_pago_nomina_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.personal_seguridad_id_personal_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.prediccion_morosidad_id_prediccion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.registro_attempts_id_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.registro_camara_id_registro_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.reserva_id_reserva_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.residente_id_residente_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.rol_id_rol_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.servicio_id_servicio_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.tecnicos_id_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.ticket_id_ticket_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.tipo_incidencia_id_tipo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.token_recuperacion_id_token_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.usuario_id_usuario_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.vehiculo_id_vehiculo_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.visita_id_visita_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.visitante_id_visitante_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.votacion_id_votacion_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.voto_id_voto_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS bdnexus.voto_usuario_id_voto_seq START WITH 1 INCREMENT BY 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE bdnexus.departamento (
+    tipo character varying(50),
+    codigo character varying(50),
+    num_pisos integer,
+    estado character varying(50) DEFAULT 'disponible'::character varying,
+    num_puertas integer,
+    piso integer,
+    id_departamento bigint NOT NULL DEFAULT nextval('bdnexus.departamento_id_departamento_seq'::regclass),
+    direccion text,
+    metros_cuadrados numeric,
+    created_at timestamp with time zone DEFAULT now(),
+    PRIMARY KEY (id_departamento)
+);
+CREATE TABLE bdnexus.factura (
+    pago_id integer,
+    codigo_control character varying(50),
+    id_factura integer NOT NULL DEFAULT nextval('bdnexus.factura_id_factura_seq'::regclass),
+    nit_cliente character varying(20),
+    total numeric,
+    fecha_emision date DEFAULT CURRENT_DATE,
+    PRIMARY KEY (id_factura)
+);
+CREATE TABLE bdnexus.fecha_bloqueada (
+    id_bloqueo integer NOT NULL DEFAULT nextval('bdnexus.fecha_bloqueada_id_bloqueo_seq'::regclass),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    fecha_inicio date NOT NULL,
+    area_id integer,
+    fecha_fin date NOT NULL,
+    motivo text,
+    PRIMARY KEY (id_bloqueo)
+);
+CREATE TABLE bdnexus.incidencia (
+    estado character varying(20) DEFAULT 'Pendiente'::character varying,
+    residente_id integer,
+    descripcion text NOT NULL,
+    id_incidencia integer NOT NULL DEFAULT nextval('bdnexus.incidencia_id_incidencia_seq'::regclass),
+    fecha_reporte timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_incidencia)
+);
+CREATE TABLE bdnexus.incidente (
+    ubicacion character varying(255),
+    prioridad character varying(50),
+    id integer NOT NULL DEFAULT nextval('bdnexus.incidente_id_seq'::regclass),
+    contacto character varying(100),
+    descripcion text NOT NULL,
+    archivo character varying(255),
+    titulo character varying(255) NOT NULL,
+    tecnico_asignado character varying(100),
+    tipo character varying(100) NOT NULL,
+    estado character varying(50) DEFAULT 'PENDIENTE'::character varying,
+    fecha_reporte timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+CREATE TABLE bdnexus.log_actividad (
+    usuario_id integer,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    accion text NOT NULL,
+    id_log integer NOT NULL DEFAULT nextval('bdnexus.log_actividad_id_log_seq'::regclass),
+    PRIMARY KEY (id_log)
+);
+CREATE TABLE bdnexus.mensaje_archivo (
+    id_archivo integer NOT NULL DEFAULT nextval('bdnexus.mensaje_archivo_id_archivo_seq'::regclass),
+    tamano integer NOT NULL,
+    mime character varying(100) NOT NULL,
+    mensaje_id integer NOT NULL,
+    nombre_original character varying(255) NOT NULL,
+    creado timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    tipo_general character varying(20) NOT NULL,
+    ruta text NOT NULL,
+    PRIMARY KEY (id_archivo)
+);
+CREATE TABLE bdnexus.mensaje_chat (
+    id_mensaje integer NOT NULL DEFAULT nextval('bdnexus.mensaje_chat_id_mensaje_seq'::regclass),
+    leido boolean DEFAULT false,
+    fecha_envio timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    usuario_id integer,
+    archivo_url character varying(500),
+    tipo character varying(20) DEFAULT 'texto'::character varying,
+    mensaje text NOT NULL,
+    PRIMARY KEY (id_mensaje)
+);
+CREATE TABLE bdnexus.notificacion (
+    mensaje text NOT NULL,
+    fecha timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    usuario_id integer,
+    leido boolean DEFAULT false,
+    id_notificacion integer NOT NULL DEFAULT nextval('bdnexus.notificacion_id_notificacion_seq'::regclass),
+    PRIMARY KEY (id_notificacion)
+);
+CREATE TABLE bdnexus.notificacion_push (
+    fecha_envio timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    titulo character varying(200) NOT NULL,
+    tipo character varying(50) DEFAULT 'general'::character varying,
+    usuario_id integer,
+    leido boolean DEFAULT false,
+    url_accion character varying(500),
+    id_notificacion integer NOT NULL DEFAULT nextval('bdnexus.notificacion_push_id_notificacion_seq'::regclass),
+    mensaje text NOT NULL,
+    PRIMARY KEY (id_notificacion)
+);
+CREATE TABLE bdnexus.opcion_votacion (
+    votacion_id integer,
+    texto_opcion character varying(255) NOT NULL,
+    id_opcion integer NOT NULL DEFAULT nextval('bdnexus.opcion_votacion_id_opcion_seq'::regclass),
+    PRIMARY KEY (id_opcion)
+);
+CREATE TABLE bdnexus.pago (
+    estado_pago character varying(50) DEFAULT 'pendiente'::character varying,
+    residente_id integer,
+    concepto text,
+    estado character varying(20) DEFAULT 'pendiente'::character varying,
+    created_at timestamp with time zone DEFAULT now(),
+    metodo_pago character varying(100),
+    fecha_pago timestamp with time zone DEFAULT now(),
+    servicio_id integer,
+    consumo_general_id integer,
+    monto numeric NOT NULL,
+    codigo_transaccion character varying(255),
+    reserva_id integer,
+    referencia character varying(255),
+    factura_id bigint,
+    id_pago integer NOT NULL DEFAULT nextval('bdnexus.pago_id_pago_seq'::regclass),
+    PRIMARY KEY (id_pago)
+);
+CREATE SEQUENCE bdnexus.pagos_nomina_id_pago_nomina_seq;
+CREATE TABLE bdnexus.pagos_nomina (
+    monto numeric NOT NULL,
+    fecha_pago date DEFAULT CURRENT_DATE,
+    año_pagado integer,
+    personal_id integer,
+    mes_pagado character varying(20),
+    id_pago_nomina integer NOT NULL DEFAULT nextval('bdnexus.pagos_nomina_id_pago_nomina_seq'::regclass),
+    estado character varying(20) DEFAULT 'completado'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_pago_nomina)
+);
+CREATE TABLE bdnexus.personal_seguridad (
+    telefono character varying(15),
+    fecha_contrato date,
+    salario numeric DEFAULT 0,
+    nombre character varying(100) NOT NULL,
+    id_personal integer NOT NULL DEFAULT nextval('bdnexus.personal_seguridad_id_personal_seq'::regclass),
+    fecha_despido date,
+    estado character varying(20) DEFAULT 'activo'::character varying,
+    turno character varying(20),
+    PRIMARY KEY (id_personal)
+);
+CREATE TABLE bdnexus.prediccion_morosidad (
+    id_prediccion integer NOT NULL DEFAULT nextval('bdnexus.prediccion_morosidad_id_prediccion_seq'::regclass),
+    fecha_prediccion timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    probabilidad numeric,
+    residente_id integer,
+    PRIMARY KEY (id_prediccion)
+);
+CREATE TABLE bdnexus.registro_attempts (
+    success boolean DEFAULT false,
+    ip_address character varying(45) NOT NULL,
+    id integer NOT NULL DEFAULT nextval('bdnexus.registro_attempts_id_seq'::regclass),
+    timestamp timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    email character varying(255),
+    PRIMARY KEY (id)
+);
+CREATE TABLE bdnexus.registro_camara (
+    fecha_registro timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    ubicacion character varying(100),
+    id_registro integer NOT NULL DEFAULT nextval('bdnexus.registro_camara_id_registro_seq'::regclass),
+    archivo_video character varying(255),
+    PRIMARY KEY (id_registro)
+);
+CREATE TABLE bdnexus.reserva (
+    hora_fin time without time zone NOT NULL,
+    estado_reserva character varying(20) DEFAULT 'Pendiente'::character varying,
+    residente_id integer,
+    hora_inicio time without time zone NOT NULL,
+    area_id integer,
+    id_reserva integer NOT NULL DEFAULT nextval('bdnexus.reserva_id_reserva_seq'::regclass),
+    notas text,
+    visitante_id integer,
+    fecha_reserva date NOT NULL,
+    PRIMARY KEY (id_reserva)
+);
+CREATE TABLE bdnexus.residente (
+    bloque character varying(10),
+    nombre character varying(200),
+    fecha_ingreso date,
+    created_at timestamp with time zone DEFAULT now(),
+    fecha_salida date,
+    telefono character varying(50),
+    documento character varying(100),
+    estado character varying(50) DEFAULT 'activo'::character varying,
+    departamento_id bigint,
+    email character varying(200),
+    id_residente integer NOT NULL DEFAULT nextval('bdnexus.residente_id_residente_seq'::regclass),
+    usuario_id integer,
+    PRIMARY KEY (id_residente)
+);
+CREATE TABLE bdnexus.rol (
+    descripcion text,
+    nombre character varying(50) NOT NULL,
+    id_rol integer NOT NULL DEFAULT nextval('bdnexus.rol_id_rol_seq'::regclass),
+    PRIMARY KEY (id_rol)
+);
+CREATE TABLE bdnexus.servicio (
+    costo numeric,
+    id_servicio integer NOT NULL DEFAULT nextval('bdnexus.servicio_id_servicio_seq'::regclass),
+    descripcion text,
+    nombre character varying(100) NOT NULL,
+    PRIMARY KEY (id_servicio)
+);
+CREATE TABLE bdnexus.tecnicos (
+    nombre character varying(100) NOT NULL,
+    telefono character varying(20),
+    email character varying(100) NOT NULL,
+    disponible boolean DEFAULT true,
+    fecha_registro timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    especialidad character varying(50),
+    id integer NOT NULL DEFAULT nextval('bdnexus.tecnicos_id_seq'::regclass),
+    PRIMARY KEY (id)
+);
+CREATE TABLE bdnexus.ticket (
+    creado_por integer,
+    estado character varying(50) DEFAULT 'abierto'::character varying,
+    id_ticket integer NOT NULL DEFAULT nextval('bdnexus.ticket_id_ticket_seq'::regclass),
+    titulo character varying(255),
+    asignado_a integer,
+    descripcion text,
+    created_at timestamp with time zone DEFAULT now(),
+    PRIMARY KEY (id_ticket)
+);
+CREATE TABLE bdnexus.tipo_incidencia (
+    id_tipo integer NOT NULL DEFAULT nextval('bdnexus.tipo_incidencia_id_tipo_seq'::regclass),
+    descripcion text,
+    nombre character varying(100) NOT NULL,
+    PRIMARY KEY (id_tipo)
+);
+CREATE TABLE bdnexus.token_recuperacion (
+    expiracion timestamp without time zone NOT NULL,
+    token text NOT NULL,
+    id_token integer NOT NULL DEFAULT nextval('bdnexus.token_recuperacion_id_token_seq'::regclass),
+    usuario_id integer,
+    PRIMARY KEY (id_token)
+);
+CREATE TABLE bdnexus.usuario (
+    rol_id integer,
+    nombre_cifrado text,
+    nombre character varying(100) NOT NULL,
+    telefono_cifrado text,
+    password_hash text NOT NULL,
+    telefono character varying(15),
+    email_cifrado text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    id_usuario integer NOT NULL DEFAULT nextval('bdnexus.usuario_id_usuario_seq'::regclass),
+    email character varying(150) NOT NULL,
+    PRIMARY KEY (id_usuario)
+);
+CREATE TABLE bdnexus.vehiculo (
+    residente_id integer,
+    placa character varying(10) NOT NULL,
+    id_vehiculo integer NOT NULL DEFAULT nextval('bdnexus.vehiculo_id_vehiculo_seq'::regclass),
+    modelo character varying(50),
+    PRIMARY KEY (id_vehiculo)
+);
+CREATE TABLE bdnexus.visita (
+    id_visita integer NOT NULL DEFAULT nextval('bdnexus.visita_id_visita_seq'::regclass),
+    residente_id integer,
+    visitante_id integer,
+    fecha_ingreso timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    fecha_salida timestamp without time zone,
+    PRIMARY KEY (id_visita)
+);
+CREATE TABLE bdnexus.visitante (
+    ci character varying(15) NOT NULL,
+    motivo_visita text,
+    id_visitante integer NOT NULL DEFAULT nextval('bdnexus.visitante_id_visitante_seq'::regclass),
+    telefono character varying(15),
+    nombre character varying(100) NOT NULL,
+    PRIMARY KEY (id_visitante)
+);
+CREATE TABLE bdnexus.votacion (
+    fecha_inicio timestamp without time zone DEFAULT now(),
+    id_votacion integer NOT NULL DEFAULT nextval('bdnexus.votacion_id_votacion_seq'::regclass),
+    usuario_id integer,
+    fecha_cierre timestamp without time zone DEFAULT (now() + '7 days'::interval),
+    descripcion text,
+    estado character varying(20) DEFAULT 'activa'::character varying,
+    titulo character varying(255) NOT NULL,
+    fecha_creacion timestamp without time zone DEFAULT now(),
+    PRIMARY KEY (id_votacion)
+);
+CREATE TABLE bdnexus.voto (
+    votacion_id integer,
+    usuario_id integer,
+    id_voto integer NOT NULL DEFAULT nextval('bdnexus.voto_id_voto_seq'::regclass),
+    fecha_voto timestamp without time zone DEFAULT now(),
+    opcion_id integer,
+    PRIMARY KEY (id_voto)
+);
+CREATE TABLE bdnexus.voto_usuario (
+    id_voto integer NOT NULL DEFAULT nextval('bdnexus.voto_usuario_id_voto_seq'::regclass),
+    votacion_id integer,
+    usuario_id integer,
+    opcion_id integer,
+    fecha_voto timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id_voto)
+);
+
+SELECT column_name, data_type 
+FROM information_schema.columns 
+WHERE table_schema = 'bdnexus' 
+AND table_name = 'pago'
+ORDER BY ordinal_position;
+
+ALTER TABLE bdnexus.pago 
+ADD COLUMN consumo_general_id integer;
+
+ALTER TABLE bdnexus.pago 
+ADD COLUMN concepto text;

@@ -1,0 +1,23 @@
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+
+# Configuración de entorno local
+.env
+config.php
+db_config.php
+*.log
+
+# Directorios de dependencias
+/vendor/
+node_modules/
+
+# Archivos de build o empaquetados
+www/
+android/
+capacitor.config.json
+
+# Archivos personales o sensibles
+*.key
+*.pem
+*.jks
